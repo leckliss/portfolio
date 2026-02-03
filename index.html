@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erick Caique | Soluções Digitais</title>
+
+  <style>
+    /* --- FONTS --- */
+    /* Adjusted paths for root file location */
+    @font-face {
+      font-family: 'Horizon';
+      src: url('assets/fonts/horizon/horizon.otf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Horizon-outline';
+      src: url('assets/fonts/horizon/horizon_outlined.otf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Montserrat-Alternates';
+      src: url('assets/fonts/Montserrat_Alternates/MontserratAlternates-Light.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    /* --- RESET & VARIABLES --- */
+    :root {
+      --color-primary: #007C96;
+      --color-primary-dark: #005f73;
+      --color-secondary: #F1F2EB;
+      --color-footer: #003C49;
+      --font-title: 'Horizon', sans-serif;
+      --font-title-outline: 'Horizon-outline', sans-serif;
+      --font-body: 'Montserrat-Alternates', sans-serif;
+      --transition-speed: 0.3s;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    body {
+      background-color: var(--color-primary);
+      color: var(--color-secondary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* --- LAYOUT UTILITIES --- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+      width: 100%;
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--color-secondary);
+      letter-spacing: 2px;
+    }
+
+    /* --- HEADER --- */
+    header {
+      width: 100%;
+      height: 12vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(0, 124, 150, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(241, 242, 235, 0.1);
+    }
+
+    .logo {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .social-icon {
+      width: 32px;
+      height: 32px;
+      transition: transform 0.2s;
+    }
+
+    .social-icon:hover {
+      transform: scale(1.1);
+    }
+
+    .cart-trigger {
+      font-family: var(--font-title);
+      border: 2px solid var(--color-secondary);
+      border-radius: 50px;
+      background-color: transparent;
+      color: var(--color-secondary);
+      padding: 0.5rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .cart-trigger:hover,
+    .cart-trigger.active {
+      background-color: var(--color-secondary);
+      color: var(--color-primary);
+    }
+
+    .cart-count {
+      background: var(--color-footer);
+      color: white;
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      border-radius: 50%;
+      font-family: var(--font-body);
+      font-weight: bold;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10vh;
+      /* header offset */
+    }
+
+    .hero-text {
+      width: 50%;
+    }
+
+    .hero-text h2 {
+      font-family: var(--font-title-outline);
+      font-size: 2rem;
+      opacity: 0.8;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-text h1 {
+      font-family: var(--font-title);
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h3 {
+      font-size: 1.2rem;
+      font-weight: 300;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      font-family: var(--font-title);
+      border: 3px solid var(--color-secondary);
+      border-radius: 50px;
+      color: var(--color-secondary);
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+    }
+
+    .cta-button:hover {
+      background-color: var(--color-secondary);
+      color: var(--color-primary);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-image-container {
+      width: 45%;
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image {
+      max-width: 100%;
+      height: auto;
+      z-index: 2;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    /* --- PORTFOLIO GRID --- */
+    .portfolio-section {
+      padding: 6rem 0;
+      background-color: rgba(0, 60, 73, 0.3);
+    }
+
+    .grid-projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(241, 242, 235, 0.1);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border-color: rgba(241, 242, 235, 0.3);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 200px;
+      background-color: #005f73;
+      /* Placeholder color */
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.3);
+      font-family: var(--font-title);
+    }
+
+    .project-info {
+      padding: 1.5rem;
+    }
+
+    .project-info h4 {
+      font-family: var(--font-title);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-info p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+
+    .project-link {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: bold;
+      border-bottom: 1px solid transparent;
+      transition: border 0.3s;
+    }
+
+    .project-link:hover {
+      border-bottom-color: var(--color-secondary);
+    }
+
+    /* --- SERVICES STORE --- */
+    .services-section {
+      padding: 6rem 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s;
+      border: 4px solid var(--color-secondary);
+    }
+
+    .service-card:hover {
+      transform: scale(1.02);
+      border-color: #d1d2cd;
+    }
+
+    .service-header mb-4 {
+      margin-bottom: 1.5rem;
+    }
+
+    .service-title {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .service-desc {
+      font-family: var(--font-body);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .service-price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      color: var(--color-primary-dark);
+    }
+
+    .service-price span {
+      font-size: 0.9rem;
+      font-weight: normal;
+      display: block;
+      opacity: 0.8;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 1rem;
+      background-color: var(--color-primary);
+      color: var(--color-secondary);
+      border: none;
+      border-radius: 50px;
+      font-family: var(--font-title);
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .add-btn:hover {
+      background-color: var(--color-primary-dark);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: var(--color-footer);
+      padding: 3rem 0;
+      text-align: center;
+      border-top-left-radius: 50% 20px;
+      border-top-right-radius: 50% 20px;
+      margin-top: 4rem;
+    }
+
+    /* --- CART SIDEBAR --- */
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .cart-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 400px;
+      max-width: 90%;
+      height: 100%;
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      z-index: 2001;
+      padding: 2rem;
+      transition: right 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .cart-sidebar.active {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      padding-bottom: 1rem;
+    }
+
+    .cart-header h3 {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+    }
+
+    .close-cart {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      overflow-y: auto;
+      margin-bottom: 2rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: rgba(0, 124, 150, 0.05);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .cart-item-info h4 {
+      font-family: var(--font-title);
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .cart-item-info p {
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .remove-item {
+      background: transparent;
+      border: none;
+      color: #ff4757;
+      cursor: pointer;
+      font-weight: bold;
+      padding: 0.5rem;
+    }
+
+    .cart-footer {
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      padding-top: 1.5rem;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-title);
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cart-form label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+
+    .cart-form input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-family: var(--font-body);
+    }
+
+    .whatsapp-notice {
+      font-size: 0.8rem;
+      text-align: center;
+      background: #e1f5fe;
+      color: #01579b;
+      padding: 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 1rem;
+      background: #25D366;
+      /* WhatsApp Green */
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-family: var(--font-title);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: #128C7E;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .hero-text,
+      .hero-image-container {
+        width: 100%;
+      }
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+
+      .nav-actions {
+        gap: 0.5rem;
+      }
+
+      .cart-trigger span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">LECKLIS</div>
+    <nav class="nav-actions">
+      <a href="https://github.com/leckliss" target="_blank" class="social-icon">
+        <img src="assets/img/GitHub.svg" alt="Github" style="width: 100%; height: 100%;">
+      </a>
+      <a href="https://www.linkedin.com/in/erick-caique" target="_blank" class="social-icon">
+        <img src="assets/img/Linkedin.svg" alt="LinkedIn" style="width: 100%; height: 100%;">
+      </a>
+      <button class="cart-trigger" id="cartTrigger">
+        🛒 <span>Orçamento</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero container">
+    <div class="hero-text">
+      <h2>HI, MY NAME IS</h2>
+      <h1>ERICK CAIQUE</h1>
+      <h3>Desenvolvedor Front-End & Productized Services</h3>
+      <a href="#services" class="cta-button">VER SERVIÇOS</a>
+    </div>
+    <div class="hero-image-container">
+      <img src="assets/img/foto_principal.svg" alt="Erick Caique" class="hero-image">
+      <img src="assets/img/fundo_principal.svg" alt="" style="position: absolute; width: 100%; z-index: 1; top: 20px;">
+    </div>
+  </section>
+
+  <!-- PORTFOLIO SECTION -->
+  <section id="portfolio" class="portfolio-section">
+    <div class="container">
+      <h2 class="section-title">PROJETOS SELECIONADOS</h2>
+      <div class="grid-projects">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="project-img">Projeto 01</div>
+          <div class="project-info">
+            <h4>E-commerce Dashboard</h4>
+            <p>Painel administrativo completo com React e Node.js.</p>
+            <a href="#" class="project-link">Ver Detalhes</a>
+          </div>
+        </article>
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-img">Projeto 02</div>
+          <div class="project-info">
+            <h4>App Delivery</h4>
+            <p>Aplicativo mobile-first para rede de restaurantes.</p>
+            <a href="#" class="project-link">Ver Detalhes</a>
+          </div>
+        </article>
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="project-img">Projeto 03</div>
+          <div class="project-info">
+            <h4>Landing Page Institucional</h4>
+            <p>Site de alta conversão para startup de finanças.</p>
+            <a href="#" class="project-link">Ver Detalhes</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES STORE -->
+  <section id="services" class="services-section container">
+    <h2 class="section-title">LOJA DE SERVIÇOS</h2>
+    <div class="services-grid" id="servicesGrid">
+      <!-- Generated via JS -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>Made by @lecklis | &copy; 2024</p>
+    </div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>SEU ORÇAMENTO</h3>
+      <button class="close-cart" id="closeCart">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Items go here -->
+      <p style="text-align: center; opacity: 0.6; padding: 2rem;">Seu carrinho está vazio.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Estimativa:</span>
+        <span id="cartTotal">R$ 0</span>
+      </div>
+
+      <div class="whatsapp-notice">
+        Este valor é uma estimativa preliminar. Fecharemos os detalhes finais no WhatsApp.
+      </div>
+
+      <form class="cart-form" id="checkoutForm">
+        <label for="clientName">Seu Nome</label>
+        <input type="text" id="clientName" placeholder="Ex: João Silva" required>
+
+        <label for="clientContact">E-mail ou Telefone</label>
+        <input type="text" id="clientContact" placeholder="Para contato" required>
+
+        <button type="submit" class="checkout-btn">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c1.005.572 1.756.919 2.806.919 3.18 0 5.765-2.587 5.766-5.766.001-3.181-2.585-5.767-5.766-5.767zm6.155 11.233c-.781.778-1.721 1.258-2.73 1.393-.11.015-1.55.334-4.521-1.354-2.875-1.632-4.14-5.26-4.223-5.385-.088-.129-1.02-1.353-.948-2.671.074-1.341.979-2.001 1.256-2.26.195-.181.565-.268.869-.262.247.005.474.125.568.324.238.5.807 1.972.878 2.115.084.168.128.368.02.587-.11.222-.249.444-.452.686-.192.228-.432.483-.221.845.459.79 1.583 2.112 3.036 3.04.423.27.766.27.994.025.267-.286 1.155-1.332 1.455-1.339.29-.007.697.106 1.401.462.697.354 2.525 1.517 2.655 1.78.136.275.122.957-.272 1.343z" />
+          </svg>
+          Solicitar via WhatsApp
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // --- DATA ---
+    const updatePhoneNumber = "5511999999999"; // SUBSTITUA PELO SEU NÚMERO
+
+    // Services Database
+    const services = [
+      {
+        id: 1,
+        name: "Landing Page High-Converting",
+        price: 1500,
+        desc: "Design premium focado em conversão. Ideal para lançamentos e produtos digitais."
+      },
+      {
+        id: 2,
+        name: "Bot de Atendimento (WhatsApp/IA)",
+        price: 2500,
+        desc: "Automatize seu suporte com inteligência artificial. Respostas 24/7."
+      },
+      {
+        id: 3,
+        name: "Automação com Python",
+        price: 800,
+        desc: "Scripts para web scraping, planilhas e tarefas repetitivas."
+      },
+      {
+        id: 4,
+        name: "Dashboard Administrativo",
+        price: 3500,
+        desc: "Painel de controle customizado para gerenciar seus dados de negócio."
+      }
+    ];
+
+    // State
+    let cart = [];
+
+    // --- DOM ELEMENTS ---
+    const servicesGrid = document.getElementById('servicesGrid');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartTrigger = document.getElementById('cartTrigger');
+    const closeCartBtn = document.getElementById('closeCart');
+    const cartItemsContainer = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartCountEl = document.getElementById('cartCount');
+    const checkoutForm = document.getElementById('checkoutForm');
+
+    // --- FUNCTIONS ---
+
+    // Render Services
+    function renderServices() {
+      servicesGrid.innerHTML = services.map(service => `
+        <article class="service-card">
+          <div class="service-header">
+            <h3 class="service-title">${service.name}</h3>
+            <p class="service-desc">${service.desc}</p>
+          </div>
+          <div>
+            <div class="service-price">
+              <span>A partir de</span>
+              R$ ${service.price.toLocaleString('pt-BR')}
+            </div>
+            <button class="add-btn" onclick="addToCart(${service.id})">
+              Adicionar ao Orçamento
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Add to Cart
+    window.addToCart = (id) => {
+      const service = services.find(s => s.id === id);
+      if (!service) return;
+
+      // Check if already in cart
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...service, qty: 1 });
+      }
+
+      updateCartUI();
+      openCart();
+    };
+
+    // Remove from Cart
+    window.removeFromCart = (id) => {
+      cart = cart.filter(item => item.id !== id);
+      updateCartUI();
+    };
+
+    // Update Cart UI
+    function updateCartUI() {
+      // Update Count
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      cartCountEl.innerText = totalQty;
+
+      // Update Total
+      const totalValue = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+      cartTotalEl.innerText = `R$ ${totalValue.toLocaleString('pt-BR')}`;
+
+      // Render Items
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<p style="text-align: center; opacity: 0.6; padding: 2rem;">Seu carrinho está vazio.</p>`;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <p>R$ ${item.price.toLocaleString('pt-BR')}</p>
+          </div>
+          <button class="remove-item" onclick="removeFromCart(${item.id})" title="Remover">
+            &times;
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Toggle Cart
+    function openCart() {
+      cartSidebar.classList.add('active');
+      cartOverlay.classList.add('active');
+    }
+
+    function closeCart() {
+      cartSidebar.classList.remove('active');
+      cartOverlay.classList.remove('active');
+    }
+
+    // WhatsApp Checkout
+    function handleCheckout(e) {
+      e.preventDefault();
+
+      if (cart.length === 0) {
+        alert("Adicione serviços ao orçamento antes de enviar.");
+        return;
+      }
+
+      const name = document.getElementById('clientName').value;
+      const contact = document.getElementById('clientContact').value;
+
+      const totalValue = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+      let message = `Olá Erick! Me chamo *${name}*.\n`;
+      message += `Contato: ${contact}\n\n`;
+      message += `Tenho interesse nos seguintes serviços:\n`;
+
+      cart.forEach(item => {
+        message += `- ${item.qty}x ${item.name}\n`;
+      });
+
+      message += `\n*Estimativa do site: R$ ${totalValue.toLocaleString('pt-BR')}*\n`;
+      message += `Gostaria de finalizar o orçamento.`;
+
+      const encodedMessage = encodeURIComponent(message);
+      const url = `https://wa.me/${updatePhoneNumber}?text=${encodedMessage}`;
+
+      window.open(url, '_blank');
+    }
+
+    // --- EVENTS ---
+    cartTrigger.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+    checkoutForm.addEventListener('submit', handleCheckout);
+
+    // Init
+    renderServices();
+
+  </script>
+</body>
+
+</html>
